@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpendWise | Dashboard</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>💰 SpendWise</h2>
+
+        </div>
+
+        <ul class="menu">
+
+            <li class="active">
+                <a href="dashboard.html">🏠 Dashboard</a>
+            </li>
+
+            <li>
+                <a href="transactions.html">💳 Transactions</a>
+            </li>
+
+            <li>
+                <a href="budget.html">🎯 Budget</a>
+            </li>
+
+            <li>
+                <a href="analytics.html">📊 Analytics</a>
+            </li>
+
+            <li>
+                <a href="profile.html">👤 Profile</a>
+            </li>
+
+            <li>
+                <a href="settings.html">⚙ Settings</a>
+            </li>
+
+            <li>
+                <a href="#" onclick="logout()">🚪 Logout</a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+        <!-- Navbar -->
+
+        <header class="top-navbar">
+
+            <div>
+
+                <h2 id="greeting">
+                    Good Evening 👋
+                </h2>
+
+                <p>
+                    Welcome back,
+                    <span id="userName">User</span>
+                </p>
+
+            </div>
+
+            <div class="navbar-right">
+
+                <input
+                    type="text"
+                    placeholder="Search Transactions">
+
+                <div class="profile-icon">
+
+                    👤
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Summary Cards -->
+
+        <section class="summary-cards">
+
+            <div class="summary-card">
+
+                <p>Total Balance</p>
+
+                <h2 id="totalBalance">
+
+                    ₹0
+
+                </h2>
+
+            </div>
+
+            <div class="summary-card income">
+
+                <p>Total Income</p>
+
+                <h2 id="totalIncome">
+
+                    ₹0
+
+                </h2>
+
+            </div>
+
+            <div class="summary-card expense">
+
+                <p>Total Expense</p>
+
+                <h2 id="totalExpense">
+
+                    ₹0
+
+                </h2>
+
+            </div>
+
+            <div class="summary-card savings">
+
+                <p>Savings</p>
+
+                <h2 id="totalSavings">
+
+                    ₹0
+
+                </h2>
+
+            </div>
+
+        </section>
+
+        <!-- Quick Actions -->
+
+        <section class="quick-actions">
+
+            <button class="primary-btn">
+
+                + Add Transaction
+
+            </button>
+
+        </section>
+
+
+
+
+        <!-- ==========================
+        SEARCH & FILTER
+========================== -->
+
+<div class="transaction-toolbar">
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by title or category...">
+
+    </div>
+
+    <div class="filter-box">
+
+        <select id="filterType">
+
+            <option value="all">All</option>
+
+            <option value="income">Income</option>
+
+            <option value="expense">Expense</option>
+
+        </select>
+
+    </div>
+
+    <div class="sort-box">
+
+        <select id="sortBy">
+
+            <option value="newest">Newest</option>
+
+            <option value="oldest">Oldest</option>
+
+            <option value="highest">Highest Amount</option>
+
+            <option value="lowest">Lowest Amount</option>
+
+        </select>
+
+    </div>
+
+</div>
+
+
+
+
+        <!-- Recent Transactions -->
+
+        <section class="recent-transactions">
+
+            <div class="section-header">
+
+                <h3>
+
+                    Recent Transactions
+
+                </h3>
+
+            </div>
+
+            <div
+                id="transactionList">
+
+                <div class="empty-state">
+
+                    <h4>
+
+                        No Transactions Yet
+
+                    </h4>
+
+                    <p>
+
+                        Start by adding your first transaction.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Chart -->
+
+        <section class="chart-section">
+
+            <div class="section-header">
+
+                <h3>
+
+                    Expense Overview
+
+                </h3>
+
+            </div>
+
+            <canvas id="expenseChart"></canvas>
+
+        </section>
+
+
+
+ <!-- ==========================
+        ADD TRANSACTION MODAL
+========================== -->
+
+<div class="modal" id="transactionModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Transaction</h2>
+
+            <span id="closeModal">&times;</span>
+
+        </div>
+
+        <form id="transactionForm">
+
+            <div class="input-group">
+
+                <label>Title</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Ex. Grocery"
+                    required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Amount</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Category</label>
+
+                <select id="category">
+
+                    <option>Food</option>
+
+                    <option>Shopping</option>
+
+                    <option>Travel</option>
+
+                    <option>Medical</option>
+
+                    <option>Bills</option>
+
+                    <option>Entertainment</option>
+
+                    <option>Education</option>
+
+                    <option>Salary</option>
+
+                    <option>Others</option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Transaction Type</label>
+
+                <select id="type">
+
+                    <option value="income">
+
+                        Income
+
+                    </option>
+
+                    <option value="expense">
+
+                        Expense
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Date</label>
+
+                <input
+                    type="date"
+                    id="date"
+                    required>
+
+            </div>
+
+            <button
+                class="primary-btn"
+                type="submit">
+
+                Save Transaction
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>    
+
+
+<!-- ==========================
+        DELETE MODAL
+========================== -->
+
+<div class="modal" id="deleteModal">
+
+    <div class="modal-content delete-modal">
+
+        <h2>🗑 Delete Transaction</h2>
+
+        <p>
+
+            Are you sure you want to delete this transaction?
+
+        </p>
+
+        <div class="delete-actions">
+
+            <button
+                id="cancelDelete"
+                class="secondary-btn">
+
+                Cancel
+
+            </button>
+
+            <button
+                id="confirmDelete"
+                class="danger-btn">
+
+                Delete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="../js/storage.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/transaction.js"></script>
+<script src="../js/dashboard.js"></script>
+
+
+<!-- ==========================
+        TOAST
+========================== -->
+
+<div id="toast" class="toast">
+
+    <span id="toastMessage"></span>
+
+</div>
+
+</body>
+
+</html>

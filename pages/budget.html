@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpendWise | Budget</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/budget.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>💰 SpendWise</h2>
+
+        </div>
+
+        <ul class="menu">
+
+            <li>
+
+                <a href="dashboard.html">🏠 Dashboard</a>
+
+            </li>
+
+            <li>
+
+                <a href="transactions.html">💳 Transactions</a>
+
+            </li>
+
+            <li class="active">
+
+                <a href="budget.html">🎯 Budget</a>
+
+            </li>
+
+            <li>
+
+                <a href="analytics.html">📊 Analytics</a>
+
+            </li>
+
+            <li>
+
+                <a href="profile.html">👤 Profile</a>
+
+            </li>
+
+            <li>
+
+                <a href="settings.html">⚙ Settings</a>
+
+            </li>
+
+            <li>
+
+                <a href="#" onclick="logout()">🚪 Logout</a>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+        <h1>🎯 Monthly Budget</h1>
+
+        <!-- Budget Input -->
+
+        <section class="budget-input-card">
+
+            <h3>Set Monthly Budget</h3>
+
+            <div class="budget-form">
+
+                <input
+                    type="number"
+                    id="budgetInput"
+                    placeholder="Enter Monthly Budget">
+
+                <button
+                    class="primary-btn"
+                    id="saveBudget">
+
+                    Save Budget
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Overview Cards -->
+
+        <section class="budget-cards">
+
+            <div class="budget-card">
+
+                <p>Total Budget</p>
+
+                <h2 id="budgetAmount">
+
+                    ₹0
+
+                </h2>
+
+            </div>
+
+            <div class="budget-card spent">
+
+                <p>Total Spent</p>
+
+                <h2 id="spentAmount">
+
+                    ₹0
+
+                </h2>
+
+            </div>
+
+            <div class="budget-card remaining">
+
+                <p>Remaining</p>
+
+                <h2 id="remainingAmount">
+
+                    ₹0
+
+                </h2>
+
+            </div>
+
+        </section>
+
+        <!-- Progress -->
+
+        <section class="progress-card">
+
+            <div class="progress-header">
+
+                <span>Budget Usage</span>
+
+                <span id="usagePercent">
+
+                    0%
+
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill"
+                    id="budgetProgress">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Status -->
+
+        <section class="status-card">
+
+            <h3>
+
+                Budget Status
+
+            </h3>
+
+            <p id="budgetStatus">
+
+                Set your monthly budget to start tracking.
+
+            </p>
+
+        </section>
+
+        <!-- Recent Expenses -->
+
+        <section class="recent-expenses">
+
+            <div class="section-header">
+
+                <h3>
+
+                    Recent Expenses
+
+                </h3>
+
+            </div>
+
+            <div id="expenseList">
+
+                <div class="empty-state">
+
+                    No Expense Found
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/storage.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/transaction.js"></script>
+<script src="../js/budget.js"></script>
+
+</body>
+
+</html>

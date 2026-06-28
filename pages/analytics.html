@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpendWise | Analytics</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/analytics.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>💰 SpendWise</h2>
+
+        </div>
+
+        <ul class="menu">
+
+            <li>
+
+                <a href="dashboard.html">🏠 Dashboard</a>
+
+            </li>
+
+            <li>
+
+                <a href="transactions.html">💳 Transactions</a>
+
+            </li>
+
+            <li>
+
+                <a href="budget.html">🎯 Budget</a>
+
+            </li>
+
+            <li class="active">
+
+                <a href="analytics.html">📊 Analytics</a>
+
+            </li>
+
+            <li>
+
+                <a href="profile.html">👤 Profile</a>
+
+            </li>
+
+            <li>
+
+                <a href="settings.html">⚙ Settings</a>
+
+            </li>
+
+            <li>
+
+                <a href="#" onclick="logout()">🚪 Logout</a>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+        <h1>📊 Analytics Dashboard</h1>
+
+        <!-- Summary Cards -->
+
+        <section class="analytics-cards">
+
+            <div class="analytics-card">
+
+                <p>Total Transactions</p>
+
+                <h2 id="totalTransactions">0</h2>
+
+            </div>
+
+            <div class="analytics-card income">
+
+                <p>Total Income</p>
+
+                <h2 id="analyticsIncome">
+
+                    ₹0
+
+                </h2>
+
+            </div>
+
+            <div class="analytics-card expense">
+
+                <p>Total Expense</p>
+
+                <h2 id="analyticsExpense">
+
+                    ₹0
+
+                </h2>
+
+            </div>
+
+            <div class="analytics-card savings">
+
+                <p>Savings</p>
+
+                <h2 id="analyticsSavings">
+
+                    ₹0
+
+                </h2>
+
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+
+        <section class="chart-grid">
+
+            <div class="chart-card">
+
+                <h3>Expense by Category</h3>
+
+                <canvas id="categoryChart"></canvas>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h3>Income vs Expense</h3>
+
+                <canvas id="incomeExpenseChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- Monthly Chart -->
+
+        <section class="chart-card full-width">
+
+            <h3>Monthly Spending</h3>
+
+            <canvas id="monthlyChart"></canvas>
+
+        </section>
+
+        <!-- Insights -->
+
+        <section class="insights-card">
+
+            <h3>Financial Insights</h3>
+
+            <div class="insight-list">
+
+                <div class="insight-item">
+
+                    <span>Highest Spending Category</span>
+
+                    <strong id="highestCategory">
+
+                        -
+
+                    </strong>
+
+                </div>
+
+                <div class="insight-item">
+
+                    <span>Average Expense</span>
+
+                    <strong id="averageExpense">
+
+                        ₹0
+
+                    </strong>
+
+                </div>
+
+                <div class="insight-item">
+
+                    <span>Total Transactions</span>
+
+                    <strong id="analyticsTransactions">
+
+                        0
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="../js/storage.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/transaction.js"></script>
+<script src="../js/analytics.js"></script>
+
+</body>
+
+</html>

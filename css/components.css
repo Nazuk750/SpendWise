@@ -1,0 +1,457 @@
+/* ==========================================================
+                    SPENDWISE COMPONENTS
+========================================================== */
+
+/* ===========================
+        BUTTONS
+=========================== */
+
+button{
+    border:none;
+    outline:none;
+    cursor:pointer;
+}
+
+.primary-btn,
+#loginBtn{
+
+    width:100%;
+    padding:15px;
+
+    background:var(--primary);
+    color:#fff;
+
+    font-size:16px;
+    font-weight:600;
+
+    border-radius:14px;
+
+    transition:var(--transition);
+
+}
+
+.primary-btn:hover,
+#loginBtn:hover{
+
+    background:var(--primary-hover);
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.secondary-btn{
+
+    width:100%;
+    padding:15px;
+
+    border-radius:14px;
+
+    background:#fff;
+
+    border:1px solid var(--border);
+
+    color:var(--text);
+
+    font-weight:600;
+
+}
+
+.secondary-btn:hover{
+
+    background:#f3f4f6;
+
+}
+
+
+/* ===========================
+      GOOGLE BUTTON
+=========================== */
+
+.google-btn{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    border:1px solid var(--border);
+
+    background:#fff;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    transition:.3s;
+
+}
+
+.google-btn:hover{
+
+    background:#f8fafc;
+
+    border-color:var(--primary);
+
+}
+
+
+/* ===========================
+        INPUT GROUP
+=========================== */
+
+.input-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    margin-bottom:20px;
+
+}
+
+.input-group label{
+
+    font-size:14px;
+
+    font-weight:500;
+
+    color:var(--text);
+
+}
+
+.input-group input{
+
+    width:100%;
+
+    padding:15px 18px;
+
+    border:1px solid var(--border);
+
+    border-radius:14px;
+
+    background:#fff;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.input-group input:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 0 4px rgba(37,99,235,.12);
+
+}
+
+.input-group input::placeholder{
+
+    color:#94A3B8;
+
+}
+
+
+/* ===========================
+        CHECKBOX
+=========================== */
+
+.remember{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:14px;
+
+    color:var(--text-light);
+
+}
+
+.remember input{
+
+    width:16px;
+
+    height:16px;
+
+}
+
+
+/* ===========================
+        LINKS
+=========================== */
+
+a{
+
+    transition:.3s;
+
+}
+
+a:hover{
+
+    color:var(--primary);
+
+}
+
+
+/* ===========================
+        CARD
+=========================== */
+
+.card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:var(--shadow-md);
+
+}
+
+
+/* ===========================
+        DIVIDER
+=========================== */
+
+.divider{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    margin:28px 0;
+
+    position:relative;
+
+}
+
+.divider::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    width:42%;
+
+    height:1px;
+
+    background:var(--border);
+
+}
+
+.divider::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:0;
+
+    width:42%;
+
+    height:1px;
+
+    background:var(--border);
+
+}
+
+.divider span{
+
+    background:#fff;
+
+    padding:0 14px;
+
+    color:#94A3B8;
+
+    font-size:14px;
+
+}
+
+
+/* ===========================
+      FEATURE CARD
+=========================== */
+
+.feature-card{
+
+    background:#fff;
+
+    border-radius:16px;
+
+    padding:16px 18px;
+
+    box-shadow:var(--shadow-sm);
+
+    font-weight:500;
+
+    transition:.3s;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+
+/* ===========================
+        BADGE
+=========================== */
+
+.badge{
+
+    display:inline-block;
+
+    padding:6px 12px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.success{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+}
+
+.danger{
+
+    background:#FEE2E2;
+
+    color:#B91C1C;
+
+}
+
+.warning{
+
+    background:#FEF3C7;
+
+    color:#B45309;
+
+}
+
+
+/* ===========================
+        MODAL BASE
+=========================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.4);
+
+    z-index:1000;
+
+}
+
+.modal-content{
+
+    background:#fff;
+
+    width:90%;
+
+    max-width:450px;
+
+    border-radius:20px;
+
+    padding:30px;
+
+}
+
+
+/* ===========================
+        TOAST
+=========================== */
+
+.toast{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    background:#111827;
+
+    color:#fff;
+
+    padding:15px 22px;
+
+    border-radius:14px;
+
+    box-shadow:var(--shadow-lg);
+
+    display:none;
+
+}
+
+
+/* ===========================
+      SMALL TEXT
+=========================== */
+
+.subtitle{
+
+    color:var(--text-light);
+
+    margin-top:8px;
+
+    margin-bottom:28px;
+
+    font-size:15px;
+
+}
+
+
+/* ===========================
+        RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+    .card{
+
+        padding:20px;
+
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .google-btn{
+
+        padding:14px;
+
+    }
+
+}

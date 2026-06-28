@@ -1,0 +1,361 @@
+/* ==========================================================
+                    LOGIN PAGE
+========================================================== */
+
+.login-page{
+
+    min-height:100vh;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    background:var(--background);
+
+}
+
+/* ===========================
+        LEFT SECTION
+=========================== */
+
+.left-section{
+
+    background:linear-gradient(135deg,#2563EB,#3B82F6);
+
+    color:#fff;
+
+    padding:70px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+}
+
+.brand h1{
+
+    color:#fff;
+
+    font-size:42px;
+
+}
+
+.brand p{
+
+    color:#DBEAFE;
+
+    margin-top:8px;
+
+    font-size:16px;
+
+}
+
+.hero-content{
+
+    max-width:520px;
+
+}
+
+.hero-content h2{
+
+    color:#fff;
+
+    font-size:46px;
+
+    line-height:1.2;
+
+    margin-bottom:20px;
+
+}
+
+.hero-content p{
+
+    color:#E2E8F0;
+
+    font-size:17px;
+
+    margin-bottom:40px;
+
+}
+
+.features{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.feature-card{
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(15px);
+
+    color:#fff;
+
+    border:1px solid rgba(255,255,255,.2);
+
+}
+
+/* ===========================
+        RIGHT SECTION
+=========================== */
+
+.right-section{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+
+.login-card{
+
+    width:100%;
+
+    max-width:460px;
+
+    background:#fff;
+
+    padding:45px;
+
+    border-radius:24px;
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.login-card h2{
+
+    margin-bottom:10px;
+
+}
+
+.subtitle{
+
+    margin-bottom:35px;
+
+}
+
+/* ===========================
+        FORM
+=========================== */
+
+#loginForm{
+
+    width:100%;
+
+}
+
+.options{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:28px;
+
+}
+
+.options a{
+
+    color:var(--primary);
+
+    font-size:14px;
+
+    font-weight:500;
+
+}
+
+.options a:hover{
+
+    text-decoration:underline;
+
+}
+
+#loginBtn{
+
+    margin-top:10px;
+
+}
+
+/* ===========================
+        DIVIDER
+=========================== */
+
+.divider{
+
+    margin:30px 0;
+
+}
+
+/* ===========================
+        REGISTER
+=========================== */
+
+.register-link{
+
+    text-align:center;
+
+    margin-top:25px;
+
+    font-size:15px;
+
+}
+
+.register-link a{
+
+    color:var(--primary);
+
+    font-weight:600;
+
+}
+
+/* ===========================
+        HOVER
+=========================== */
+
+.login-card:hover{
+
+    transform:translateY(-3px);
+
+    transition:.35s;
+
+}
+
+/* ===========================
+        ANIMATION
+=========================== */
+
+.left-section{
+
+    animation:leftSlide .8s ease;
+
+}
+
+.right-section{
+
+    animation:rightSlide .8s ease;
+
+}
+
+@keyframes leftSlide{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+@keyframes rightSlide{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/* ===========================
+        RESPONSIVE
+=========================== */
+
+@media(max-width:1100px){
+
+    .login-page{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .left-section{
+
+        display:none;
+
+    }
+
+    .right-section{
+
+        padding:40px 20px;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .login-card{
+
+        padding:30px 22px;
+
+        border-radius:18px;
+
+    }
+
+    .login-card h2{
+
+        font-size:28px;
+
+    }
+
+    .subtitle{
+
+        font-size:14px;
+
+    }
+
+    .options{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:12px;
+
+    }
+
+}
+
+@media(max-width:400px){
+
+    .login-card{
+
+        padding:25px 18px;
+
+    }
+
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpendWise | Profile</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/profile.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>💰 SpendWise</h2>
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <a href="dashboard.html">🏠 Dashboard</a>
+            </li>
+
+            <li>
+                <a href="transactions.html">💳 Transactions</a>
+            </li>
+
+            <li>
+                <a href="budget.html">🎯 Budget</a>
+            </li>
+
+            <li>
+                <a href="analytics.html">📊 Analytics</a>
+            </li>
+
+            <li class="active">
+                <a href="profile.html">👤 Profile</a>
+            </li>
+
+            <li>
+                <a href="settings.html">⚙ Settings</a>
+            </li>
+
+            <li>
+                <a href="#" onclick="logout()">🚪 Logout</a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <h1>My Profile</h1>
+
+        <div class="profile-container">
+
+            <!-- LEFT CARD -->
+
+            <div class="profile-card">
+
+                <div class="profile-avatar">
+                    👤
+                </div>
+
+                <button
+                    class="primary-btn"
+                    id="uploadPhoto">
+
+                    Change Photo
+
+                </button>
+
+                <h2 id="profileName">
+
+                    User Name
+
+                </h2>
+
+                <p id="profileEmail">
+
+                    user@email.com
+
+                </p>
+
+                <!-- Profile Completion -->
+
+                <div class="profile-progress">
+
+                    <p>
+
+                        Profile Completion
+
+                    </p>
+
+                    <div class="progress-bar">
+
+                        <div
+                            id="progressFill"
+                            class="progress-fill">
+
+                        </div>
+
+                    </div>
+
+                    <span id="progressText">
+
+                        50%
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT CARD -->
+
+            <div class="profile-form-card">
+
+                <form id="profileForm">
+
+                    <div class="input-group">
+
+                        <label>Full Name</label>
+
+                        <input
+                            type="text"
+                            id="fullName">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Email</label>
+
+                        <input
+                            type="email"
+                            id="email">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter phone number">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Gender</label>
+
+                        <select id="gender">
+
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Date of Birth</label>
+
+                        <input
+                            type="date"
+                            id="dob">
+
+                    </div>
+
+                    <hr>
+
+                    <div class="input-group">
+
+                        <label>Current Password</label>
+
+                        <input
+                            type="password"
+                            id="currentPassword">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>New Password</label>
+
+                        <input
+                            type="password"
+                            id="newPassword">
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Confirm Password</label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword">
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="primary-btn">
+
+                        Save Changes
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/storage.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/transaction.js"></script>
+<script src="../js/profile.js"></script>
+
+</body>
+
+</html>
